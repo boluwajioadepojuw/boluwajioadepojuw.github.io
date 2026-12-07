@@ -58,9 +58,9 @@
     <div class="hero-visual">
       <div class="browser">
         <div class="browser-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="browser-url">lynx console — live from the lab</span></div>
-        <div class="browser-body"><img src="assets/img/soc-console-queue.png" alt="Lynx console case queue, live"></div>
+        <div class="browser-body"><img src="assets/img/soc-console-case.png" alt="Lynx console case investigation with process tree"></div>
       </div>
-      <p class="hero-caption">The console I triage in. Fourteen cases were in the queue when I took this.</p>
+      <p class="hero-caption">The console I triage in. This is the CASE-011 process tree from the live lab.</p>
     </div>
   </div>
 </header>
@@ -72,49 +72,68 @@
   runs as the Sigma gate in SOCAtelier CI, and the Splunk replay dataset feeds SplunkHarbor.
   DomainSieve rules are staged manually into the Suricata gateway. ArpSieve and IocVerdict
   are standalone and are not ingested into the case queue.</p>
-  <div class="diagram-wrap">
-    <svg viewBox="0 0 940 470" role="img" aria-label="Diagram of the six related repositories around the SOCAtelier lab, showing real, staged and standalone links" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a6b8a"/>
-        </marker>
-      </defs>
-      <path d="M 220 84 H 300 V 195 H 340" fill="none" stroke="#3b5876" stroke-width="1.6" marker-end="url(#arr)"/>
-      <path d="M 340 215 H 300 V 194 H 220" fill="none" stroke="#3b5876" stroke-width="1.6" marker-end="url(#arr)"/>
-      <path d="M 220 414 H 320 V 255 H 340" fill="none" stroke="#3b5876" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
-      <path d="M 570 215 H 680" fill="none" stroke="#3b5876" stroke-width="1.6" marker-end="url(#arr)"/>
-      <text x="260" y="76" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">CI coverage gate</text>
-      <text x="260" y="186" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">replay dataset</text>
-      <text x="270" y="406" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">staged rules, manual</text>
-      <text x="625" y="205" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">write-ups</text>
-      <text x="812" y="146" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">standalone, not wired</text>
-      <rect x="30" y="55" width="190" height="58" rx="8" fill="#0d1b2a" stroke="#2a4a5e" stroke-width="1.4"/>
-      <text x="125" y="79" text-anchor="middle" font-size="15" font-weight="700" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">SigScope</text>
-      <text x="125" y="98" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">Sigma coverage gate</text>
-      <rect x="30" y="165" width="190" height="58" rx="8" fill="#0d1b2a" stroke="#2a4a5e" stroke-width="1.4"/>
-      <text x="125" y="189" text-anchor="middle" font-size="15" font-weight="700" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">SplunkHarbor</text>
-      <text x="125" y="208" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">Splunk ingestion</text>
-      <rect x="30" y="275" width="190" height="58" rx="8" fill="#0d1b2a" stroke="#2a4a5e" stroke-width="1.4"/>
-      <text x="125" y="299" text-anchor="middle" font-size="15" font-weight="700" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">ArpSieve</text>
-      <text x="125" y="318" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">ARP detection, standalone</text>
-      <rect x="30" y="385" width="190" height="58" rx="8" fill="#0d1b2a" stroke="#2a4a5e" stroke-width="1.4"/>
-      <text x="125" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">DomainSieve</text>
-      <text x="125" y="428" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">NRD to staged Suricata rules</text>
-      <rect x="340" y="175" width="230" height="80" rx="10" fill="#0e2233" stroke="#4dd0e1" stroke-width="1.8"/>
-      <text x="455" y="206" text-anchor="middle" font-size="18" font-weight="700" fill="#4dd0e1" font-family="ui-monospace, Menlo, monospace">SOCAtelier</text>
-      <text x="455" y="229" text-anchor="middle" font-size="12" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">SOC lab + Lynx console</text>
-      <rect x="680" y="175" width="230" height="80" rx="10" fill="#0d1b2a" stroke="#3fca6b" stroke-width="1.6"/>
-      <text x="795" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#3fca6b" font-family="ui-monospace, Menlo, monospace">14 reports</text>
-      <text x="795" y="229" text-anchor="middle" font-size="12" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">investigations, written up</text>
-      <rect x="680" y="55" width="230" height="58" rx="8" fill="#0d1b2a" stroke="#2a4a5e" stroke-width="1.4"/>
-      <text x="795" y="79" text-anchor="middle" font-size="15" font-weight="700" fill="#d7e0ea" font-family="ui-monospace, Menlo, monospace">IocVerdict</text>
-      <text x="795" y="98" text-anchor="middle" font-size="11" fill="#8b98a9" font-family="ui-monospace, Menlo, monospace">IOC enrichment, standalone</text>
-    </svg>
+  <div class="arch-board">
+  <div class="arch-legend">
+    <span class="arch-badge real">real</span><span>automated link</span>
+    <span class="arch-badge staged">staged</span><span>manual step</span>
+    <span class="arch-badge standalone">standalone</span><span>not integrated</span>
   </div>
-  <p style="font-size:11px;color:#8b98a9;font-family:ui-monospace,Menlo,monospace;margin:-6px 0 14px">
-    solid = real automated link · dashed = staged manually · no line = standalone, not integrated
-  </p>
-  <div class="loop-strip">
+
+  <div class="arch-main">
+    <div class="arch-inputs">
+      <div class="arch-card">
+        <div class="arch-card-top"><span class="arch-badge real">real</span><strong>SigScope</strong></div>
+        <p>Sigma coverage gate in SOCAtelier CI</p>
+      </div>
+      <div class="arch-card">
+        <div class="arch-card-top"><span class="arch-badge real">real</span><strong>SplunkHarbor</strong></div>
+        <p>Second SIEM on the replay dataset</p>
+      </div>
+    </div>
+
+    <div class="arch-links">
+      <div class="arch-link"><span>CI gate</span><span class="arch-arrow">→</span></div>
+      <div class="arch-link"><span class="arch-arrow">←</span><span>replay dataset</span></div>
+    </div>
+
+    <div class="arch-hub">
+      <span class="arch-kicker">hub</span>
+      <strong>SOCAtelier</strong>
+      <p>SOC lab + Lynx console</p>
+      <span class="arch-flow">alert → case → ticket → report</span>
+    </div>
+
+    <div class="arch-links">
+      <div class="arch-link"><span>write-ups</span><span class="arch-arrow">→</span></div>
+    </div>
+
+    <div class="arch-output">
+      <div class="arch-card">
+        <div class="arch-card-top"><span class="arch-badge real">real</span><strong>14 reports</strong></div>
+        <p>alert to written investigation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-support">
+    <div class="arch-card arch-staged">
+      <div class="arch-card-top"><span class="arch-badge staged">staged</span><strong>DomainSieve</strong></div>
+      <p>NRD → Suricata rules, staged manually into the vm-lab gateway. Gateway not always live.</p>
+    </div>
+    <div class="arch-card">
+      <div class="arch-card-top"><span class="arch-badge standalone">standalone</span><strong>ArpSieve</strong></div>
+      <p>ARP detection; not ingested into the case queue.</p>
+    </div>
+    <div class="arch-card">
+      <div class="arch-card-top"><span class="arch-badge standalone">standalone</span><strong>IocVerdict</strong></div>
+      <p>IOC enrichment; not wired into case intake.</p>
+    </div>
+  </div>
+
+  <p class="arch-note">Solid arrows are real automated links. DomainSieve is a manual staging step; standalone tools are not in the case flow.</p>
+</div>
+
+<div class="loop-strip">
     <div class="loop-step"><span class="loop-n">01</span>detect<div class="loop-desc">Sigma rules and 97 Elastic queries mapped to MITRE ATT&CK</div></div>
     <div class="loop-step"><span class="loop-n">02</span>ingest<div class="loop-desc">Sysmon, Security logs, Suricata and Splunk forwarders</div></div>
     <div class="loop-step"><span class="loop-n">03</span>triage<div class="loop-desc">Lynx console: process trees, cross-layer correlation, hunts</div></div>
