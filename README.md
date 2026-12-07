@@ -1,9 +1,12 @@
 # Boluwaji Oluwaseyi Adepoju
 
 Cybersecurity student building a home SOC end to end. The six repositories
-below are related: two links are automated (SigScope in SOCAtelier CI and the
-Splunk replay mirror), while the other tools share the same lab scenario and
-are run manually.
+below are related, with explicit connection levels:
+
+- **real link**: SigScope runs as the Sigma gate in SOCAtelier CI
+- **real link**: the SOCAtelier Splunk replay dataset feeds SplunkHarbor
+- **staged link**: DomainSieve rules are validated and staged manually into the lab gateway
+- **standalone**: IocVerdict and ArpSieve are not ingested into the case queue
 
 Live portfolio: <https://boluwajioadepojuw.github.io/>
 
@@ -14,26 +17,24 @@ Live portfolio: <https://boluwajioadepojuw.github.io/>
 | [SOCAtelier](https://github.com/boluwajioadepojuw/SOCAtelier) | Home SOC lab: Elastic + Suricata + Sysmon, Lynx console (FastAPI + React), 97 detection rules, ticket-first workflow, 8-ticket pack, 14 investigation reports | [![CI](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml) |
 | [SigScope](https://github.com/boluwajioadepojuw/SigScope) | Sigma-to-ATT&CK coverage gate that fails CI when coverage drops; Navigator layer export | [![CI](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SigScope/actions/workflows/ci.yml) |
 | [SplunkHarbor](https://github.com/boluwajioadepojuw/SplunkHarbor) | Splunk lab: ingestion, index routing, six scheduled SPL detections with webhook alerting | [![CI](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml) |
-| [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) | IOC enrichment console: six free sources, 0-100 scoring, MITRE mapping | [![CI](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml) |
-| [DomainSieve](https://github.com/boluwajioadepojuw/DomainSieve) | NRD feed to Suricata rules: brand impersonation domains become gateway blocks | [![CI](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml) |
-| [ArpSieve](https://github.com/boluwajioadepojuw/ArpSieve) | ARP spoofing detector, live and pcap, with sample captures as test fixtures | [![CI](https://github.com/boluwajioadepojuw/ArpSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/ArpSieve/actions/workflows/ci.yml) |
+| [IocVerdict](https://github.com/boluwajioadepojuw/IocVerdict) | Standalone IOC enrichment console: six free sources, 0-100 scoring, MITRE mapping | [![CI](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/IocVerdict/actions/workflows/ci.yml) |
+| [DomainSieve](https://github.com/boluwajioadepojuw/DomainSieve) | NRD feed to Suricata rules; staged manually into the lab gateway, not automatic | [![CI](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/DomainSieve/actions/workflows/ci.yml) |
+| [ArpSieve](https://github.com/boluwajioadepojuw/ArpSieve) | Standalone ARP spoofing detector, live and pcap; not ingested into the case queue | [![CI](https://github.com/boluwajioadepojuw/ArpSieve/actions/workflows/ci.yml/badge.svg)](https://github.com/boluwajioadepojuw/ArpSieve/actions/workflows/ci.yml) |
 
 ## The L1 loop
 
 ```mermaid
 flowchart LR
-    A[SigScope<br/>Sigma coverage gate] -->|portable detections| B[SOCAtelier<br/>SOC lab + Lynx console]
-    C[SplunkHarbor<br/>Splunk ingestion] -->|Windows telemetry| B
+    A[SigScope<br/>Sigma coverage gate] -->|CI gate| B[SOCAtelier<br/>SOC lab + Lynx console]
+    B -->|Splunk replay dataset| C[SplunkHarbor<br/>second SIEM]
     B --> D[14 investigation reports]
-    E[IocVerdict<br/>IOC enrichment] -->|verdict per indicator| D
-    F[DomainSieve<br/>NRD to Suricata rules] -->|gateway blocks| B
-    G[ArpSieve<br/>ARP poisoning detection] -->|network layer| B
+    F[DomainSieve<br/>NRD to Suricata rules] -.->|staged rules, manual| B
+    E[IocVerdict<br/>standalone enrichment]
+    G[ArpSieve<br/>standalone ARP detection]
 ```
 
-Detect (SigScope rules, SOCAtelier profiles) -> ingest (SplunkHarbor,
-Suricata, Sysmon) -> triage (Lynx console) -> enrich (IocVerdict,
-DomainSieve, ArpSieve) -> respond (actions, osTicket) -> write up
-(investigation reports).
+Solid arrows are real automated links. The dotted arrow is a manual staging
+step. IocVerdict and ArpSieve are standalone and not in the case flow.
 
 ## Verified against live data
 
@@ -49,7 +50,7 @@ repo:
 - Every lab run is a controlled simulation; the Linux cases are live on
   the lab machine, the Windows cases are archived replays - each report
   says which.
-- Deterministic where it matters: the console and the phishing analyzer
-  work fully offline, no AI service required.
+- Core triage and deterministic summaries work offline; the optional
+  briefing/copilot endpoints use a local Ollama model and are advisory only.
 - Detection as code: CI gates rule coverage, lint and build the console,
   and validates the Splunk configs before anything merges.
