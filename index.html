@@ -11,8 +11,8 @@
 
 <div class="statusbar">
   <div class="statusbar-inner">
-    <span class="sb-item"><span class="sb-dot sb-green"></span>lab online</span>
-    <span class="sb-item"><span class="sb-dot sb-green"></span>elastic · splunk · osTicket up</span>
+    <span class="sb-item"><span class="sb-dot sb-green"></span>home lab</span>
+    <span class="sb-item"><span class="sb-dot sb-green"></span>elastic · splunk · osTicket</span>
     <span class="sb-item">97 detection rules</span>
     <span class="sb-item">14 investigation reports</span>
     <span class="sb-item sb-right"><span class="sb-dot sb-green"></span>CI green x6</span>
@@ -41,8 +41,7 @@
       <h1>Boluwaji<br>Adepoju</h1>
       <p class="lede">I built a home SOC on one machine, and I run the whole L1 loop myself:
       telemetry comes in, detections fire, I triage the cases in a console I wrote,
-      and everything ends as a written report. Every screenshot on this page is
-      from a real run. Nothing here is staged.</p>
+      and everything ends as a written report. Screenshots are captured from the tools actually running in the lab.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://github.com/boluwajioadepojuw" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="mailto:boluwajioadepojupjw@gmail.com">Email</a>
@@ -180,9 +179,9 @@
           <h3>SplunkHarbor</h3>
           <span class="badge-wrap"><img class="badge" src="https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml/badge.svg" alt="CI" onerror="this.parentElement.classList.add('no-badge')"></span>
         </div>
-        <p class="card-desc">Second SIEM, same lab. Splunk runs in Docker, and a PowerShell script I wrote installs the Universal Forwarder on the Windows endpoint. Six scheduled SPL detections (brute force, encoded PowerShell, scheduled tasks, lateral movement, persistence) ship as saved searches with three dashboards, plus a walkthrough that goes from alert to write-up. The demo dataset in the repo is real Mordor captures, so the whole thing replays from one command.</p>
+        <p class="card-desc">Second SIEM, same lab. Splunk runs in Docker, and a PowerShell script I wrote installs the Universal Forwarder on the Windows endpoint. Six scheduled SPL detections (brute force, encoded PowerShell, scheduled tasks, lateral movement, persistence, plus a brute-force to successful-logon correlation rule) ship as saved searches with four dashboards, including a SOC metrics view, and a walkthrough from alert to write-up. The demo dataset is real Mordor captures plus one labelled 4624 success event, and the whole thing replays from one command.</p>
         <div class="tags"><span>Splunk</span><span>SPL</span><span>Sysmon</span><span>PowerShell</span><span>Docker</span></div>
-        <div class="card-meta">6 scheduled SPL detections · 3 live dashboards · triage walkthrough</div>
+        <div class="card-meta">6 scheduled SPL detections · 4 dashboards · triage walkthrough</div>
         <a class="card-link" href="https://github.com/boluwajioadepojuw/SplunkHarbor" target="_blank" rel="noopener">repository →</a>
       </div>
     </article>
@@ -268,7 +267,7 @@
   <div class="timeline">
     <div class="tl-item"><div class="tl-date">Nov 2024</div><div class="tl-body"><h4>SOCAtelier starts</h4><p>First commit. Just Elastic and a handful of rules at the beginning.</p></div></div>
     <div class="tl-item"><div class="tl-date">2025</div><div class="tl-body"><h4>Study and groundwork</h4><p>Linux, networking, Elastic. The lab kept running, but nothing was public until the account went live.</p></div></div>
-    <div class="tl-item"><div class="tl-date">Mar 2026</div><div class="tl-body"><h4>SplunkHarbor</h4><p>Second SIEM. Forwarder script, six scheduled SPL detections, triage walkthrough.</p></div></div>
+    <div class="tl-item"><div class="tl-date">Mar 2026</div><div class="tl-body"><h4>SplunkHarbor</h4><p>Second SIEM. Forwarder script, six scheduled SPL detections with webhook alerting, four dashboards.</p></div></div>
     <div class="tl-item"><div class="tl-date">Apr 2026</div><div class="tl-body"><h4>SigScope</h4><p>Sigma rules got a coverage gate, so CI fails when coverage drops.</p></div></div>
     <div class="tl-item"><div class="tl-date">Jun 2026</div><div class="tl-body"><h4>Atomic Red Team stress run</h4><p>330 atomics, 708 behaviors against the lab. Datasets documented in the repo.</p></div></div>
     <div class="tl-item"><div class="tl-date">Sep 2026</div><div class="tl-body"><h4>Lynx console + live Linux captures</h4><p>The console went live. Four investigations captured from the real lab host, real processes, real timestamps.</p></div></div>
