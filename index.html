@@ -12,7 +12,7 @@
 <div class="statusbar">
   <div class="statusbar-inner">
     <span class="sb-item"><span class="sb-dot sb-green"></span>lab online</span>
-    <span class="sb-item"><span class="sb-dot sb-green"></span>elastic · splunk · suricata up</span>
+    <span class="sb-item"><span class="sb-dot sb-green"></span>elastic · splunk · osTicket up</span>
     <span class="sb-item">97 detection rules</span>
     <span class="sb-item">14 investigation reports</span>
     <span class="sb-item sb-right"><span class="sb-dot sb-green"></span>CI green x6</span>
@@ -60,7 +60,7 @@
         <div class="browser-bar"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="browser-url">lynx console — live from the lab</span></div>
         <div class="browser-body"><img src="assets/img/soc-console-queue.png" alt="Lynx console case queue, live"></div>
       </div>
-      <p class="hero-caption">The console I triage in. Ten cases were in the queue when I took this.</p>
+      <p class="hero-caption">The console I triage in. Fourteen cases were in the queue when I took this.</p>
     </div>
   </div>
 </header>
@@ -142,12 +142,13 @@
           <h3>SOCAtelier</h3>
           <span class="badge-wrap"><img class="badge" src="https://github.com/boluwajioadepojuw/SOCAtelier/actions/workflows/ci.yml/badge.svg" alt="CI" onerror="this.parentElement.classList.add('no-badge')"></span>
         </div>
-        <p class="card-desc">The big one, and the first repo I made. Elastic and osTicket run in Docker, Suricata sits on the gateway, and Lynx is the console I built myself (FastAPI and React, D3 process trees) so I could triage cases the way a real SOC does. Four of the Linux investigations were captured live from the lab host, real processes and all. The Atomic Red Team run is benchmarked against the rules in CI: 12 of 12 executed techniques covered.</p>
+        <p class="card-desc">The big one, and the first repo I made. Elastic and osTicket run in Docker, Suricata sits on the gateway, and Lynx is the console I built myself (FastAPI and React, D3 process trees) so I could triage cases the way a real SOC does. Four of the Linux investigations were captured live from the lab host, real processes and all. The Atomic Red Team run is benchmarked in CI: 12 of 12 executed techniques covered, 9 of 12 with live detections. The L1 workflow is ticket-first, with PRIORITY/SLA, notes, escalation and a written closeout.</p>
         <div class="tags"><span>Elastic</span><span>Suricata</span><span>FastAPI</span><span>React</span><span>Sysmon</span><span>Docker</span></div>
-        <div class="card-meta">97 detection rules · 29 Sigma rules · 90 behavioral profiles · 14 investigations · ART benchmark: 100% coverage, CI-gated</div>
+        <div class="card-meta">97 detection rules · 29 Sigma rules · 90 behavioral profiles · 14 investigations · ART benchmark: 12/12 executed covered, 9/12 live</div>
         <div class="card-links">
           <a class="card-link" href="https://github.com/boluwajioadepojuw/SOCAtelier" target="_blank" rel="noopener">repository →</a>
           <a class="card-link" href="https://github.com/boluwajioadepojuw/SOCAtelier/blob/main/.benchmarks/benchmark-report.md" target="_blank" rel="noopener">benchmark report →</a>
+          <a class="card-link" href="https://github.com/boluwajioadepojuw/SOCAtelier/blob/main/tickets/README.md" target="_blank" rel="noopener">ticket pack →</a>
         </div>
       </div>
     </article>
@@ -159,9 +160,9 @@
           <h3>SplunkHarbor</h3>
           <span class="badge-wrap"><img class="badge" src="https://github.com/boluwajioadepojuw/SplunkHarbor/actions/workflows/ci.yml/badge.svg" alt="CI" onerror="this.parentElement.classList.add('no-badge')"></span>
         </div>
-        <p class="card-desc">Second SIEM, same lab. Splunk runs in Docker, and a PowerShell script I wrote installs the Universal Forwarder on the Windows endpoint. Five SPL detections (brute force, encoded PowerShell, scheduled tasks, lateral movement, persistence) ship as saved searches with three dashboards, plus a walkthrough that goes from alert to write-up. The demo dataset in the repo is real Mordor captures, so the whole thing replays from one command.</p>
+        <p class="card-desc">Second SIEM, same lab. Splunk runs in Docker, and a PowerShell script I wrote installs the Universal Forwarder on the Windows endpoint. Six scheduled SPL detections (brute force, encoded PowerShell, scheduled tasks, lateral movement, persistence) ship as saved searches with three dashboards, plus a walkthrough that goes from alert to write-up. The demo dataset in the repo is real Mordor captures, so the whole thing replays from one command.</p>
         <div class="tags"><span>Splunk</span><span>SPL</span><span>Sysmon</span><span>PowerShell</span><span>Docker</span></div>
-        <div class="card-meta">5 SPL detections · 3 live dashboards · triage walkthrough</div>
+        <div class="card-meta">6 scheduled SPL detections · 3 live dashboards · triage walkthrough</div>
         <a class="card-link" href="https://github.com/boluwajioadepojuw/SplunkHarbor" target="_blank" rel="noopener">repository →</a>
       </div>
     </article>
@@ -247,7 +248,7 @@
   <div class="timeline">
     <div class="tl-item"><div class="tl-date">Nov 2024</div><div class="tl-body"><h4>SOCAtelier starts</h4><p>First commit. Just Elastic and a handful of rules at the beginning.</p></div></div>
     <div class="tl-item"><div class="tl-date">2025</div><div class="tl-body"><h4>Study and groundwork</h4><p>Linux, networking, Elastic. The lab kept running, but nothing was public until the account went live.</p></div></div>
-    <div class="tl-item"><div class="tl-date">Mar 2026</div><div class="tl-body"><h4>SplunkHarbor</h4><p>Second SIEM. Forwarder script, five SPL detections, triage walkthrough.</p></div></div>
+    <div class="tl-item"><div class="tl-date">Mar 2026</div><div class="tl-body"><h4>SplunkHarbor</h4><p>Second SIEM. Forwarder script, six scheduled SPL detections, triage walkthrough.</p></div></div>
     <div class="tl-item"><div class="tl-date">Apr 2026</div><div class="tl-body"><h4>SigScope</h4><p>Sigma rules got a coverage gate, so CI fails when coverage drops.</p></div></div>
     <div class="tl-item"><div class="tl-date">Jun 2026</div><div class="tl-body"><h4>Atomic Red Team stress run</h4><p>330 atomics, 708 behaviors against the lab. Datasets documented in the repo.</p></div></div>
     <div class="tl-item"><div class="tl-date">Sep 2026</div><div class="tl-body"><h4>Lynx console + live Linux captures</h4><p>The console went live. Four investigations captured from the real lab host, real processes, real timestamps.</p></div></div>
@@ -277,14 +278,15 @@
 <section id="gallery" class="section">
   <p class="section-eyebrow">06 — gallery</p>
   <h2 class="section-title"><span class="prompt">#</span> gallery</h2>
-  <p class="section-sub">Every image here was taken during a live run on 11/10/2026. Click to enlarge.</p>
+  <p class="section-sub">Every image here was taken during a live run on 07/12/2026. Click to enlarge.</p>
   <div class="gallery">
-    <figure class="shot" data-cap="SOCAtelier — Lynx case queue: ten open cases"><img src="assets/img/soc-console-queue.png" alt="Lynx case queue" loading="lazy"><figcaption>Lynx case queue</figcaption></figure>
+    <figure class="shot" data-cap="SOCAtelier — Lynx case queue: fourteen cases"><img src="assets/img/soc-console-queue.png" alt="Lynx case queue" loading="lazy"><figcaption>Lynx case queue</figcaption></figure>
     <figure class="shot" data-cap="SOCAtelier — investigation view with process tree"><img src="assets/img/soc-console-case.png" alt="Case investigation" loading="lazy"><figcaption>Case investigation</figcaption></figure>
     <figure class="shot" data-cap="SOCAtelier — live Linux case, real telemetry from the lab host"><img src="assets/img/soc-console-linux.png" alt="Live Linux case" loading="lazy"><figcaption>Live Linux case</figcaption></figure>
     <figure class="shot" data-cap="SOCAtelier — hunt workbench"><img src="assets/img/soc-console-hunt.png" alt="Hunt workbench" loading="lazy"><figcaption>Hunt workbench</figcaption></figure>
     <figure class="shot" data-cap="SOCAtelier — analyst action log"><img src="assets/img/soc-console-actions.png" alt="Action log" loading="lazy"><figcaption>Action log</figcaption></figure>
     <figure class="shot" data-cap="SOCAtelier — ATT&CK coverage map"><img src="assets/img/soc-console-coverage.png" alt="Coverage map" loading="lazy"><figcaption>Coverage map</figcaption></figure>
+    <figure class="shot" data-cap="SOCAtelier — priority proposal: P1 from HIGH x HIGH, with accept/change controls"><img src="assets/img/soc-priority.png" alt="Priority proposal and acceptance" loading="lazy"><figcaption>Priority proposal</figcaption></figure>
     <figure class="shot" data-cap="SigScope — CLI run: 39/54 techniques covered"><img src="assets/img/sig-cli.png" alt="SigScope CLI" loading="lazy"><figcaption>SigScope CLI run</figcaption></figure>
     <figure class="shot" data-cap="SigScope — HTML coverage report"><img src="assets/img/sig-report.png" alt="Coverage report" loading="lazy"><figcaption>Coverage report</figcaption></figure>
     <figure class="shot" data-cap="IocVerdict — live C2 IP and URLhaus URL scored"><img src="assets/img/ioc-live.png" alt="IocVerdict run" loading="lazy"><figcaption>IocVerdict live run</figcaption></figure>
